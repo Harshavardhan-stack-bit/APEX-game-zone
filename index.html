@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Tech Team | Guess the Telugu Hit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<section id="intro">
+  <svg id="bigA" viewBox="0 0 200 220" role="img" aria-label="Apex">
+    <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9a7ff"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs>
+    <path class="hex" pathLength="1" d="M100 8L188 58V162L100 212L12 162V58Z"/>
+    <path class="aA" pathLength="1" d="M50 172L100 52L150 172"/>
+    <path class="bar" pathLength="1" d="M70 136H130"/>
+    <circle cx="100" cy="34" r="6"/>
+  </svg>
+  <h1>Apex Tech Team presents</h1>
+  <p>Guess the Telugu movie, dialogue or song from emoji clues.</p>
+  <button id="enter" class="btn">Press start</button>
+</section>
+
+<header id="nav" hidden>
+  <img src="assets/logo.jpeg" alt="Apex Tech Team">
+  <nav>
+    <button data-go="home">Home</button>
+    <button data-go="game">Play</button>
+    <button data-go="board">Leaderboard</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="view" hidden>
+    <h2>Can you guess it before the timer runs out?</h2>
+    <p class="lead">Read the emoji clues, type your answer and climb the leaderboard.</p>
+    <div class="cards">
+      <div class="card c1"><span>🎬</span><b>Movies</b><small>Decode the film from emojis</small></div>
+      <div class="card c2"><span>💬</span><b>Dialogues</b><small>Spot the movie behind the line</small></div>
+      <div class="card c3"><span>🎵</span><b>Songs</b><small>Name the hit from the picture</small></div>
+    </div>
+    <button class="btn" data-go="game">Play now</button>
+  </section>
+
+  <section id="game" class="view" hidden>
+    <div id="setup" class="step">
+      <h2>Get ready</h2>
+      <label for="name">Your name</label>
+      <input id="name" maxlength="20" placeholder="Type your name" autocomplete="nickname">
+      <p class="lead">Pick a round:</p>
+      <div class="modes">
+        <button class="btn" data-mode="movie">🎬 Movies</button>
+        <button class="btn" data-mode="dialogue">💬 Dialogues</button>
+        <button class="btn" data-mode="song">🎵 Songs</button>
+        <button class="btn alt" data-mode="mixed">🎲 Mixed</button>
+      </div>
+      <p class="note">Each round has 10 questions. Correct answers earn 10 points plus a speed bonus. A hint costs 5 points.</p>
+    </div>
+
+    <div id="play" class="step" hidden>
+      <div class="bar"><span id="prog"></span><span id="score">0 pts</span><span id="timer">30</span></div>
+      <p id="kind" class="lead"></p>
+      <div id="emoji" aria-live="polite"></div>
+      <p id="blanks"></p>
+      <p id="hint"></p>
+      <div class="row">
+        <input id="guess" placeholder="Type your guess" autocomplete="off" autocapitalize="off">
+        <button id="check" class="btn">Check</button>
+      </div>
+      <div class="row">
+        <button id="hintBtn" class="btn alt sm">Hint (-5)</button>
+        <button id="skip" class="btn alt sm">Skip</button>
+      </div>
+      <p id="fb" role="status"></p>
+    </div>
+
+    <div id="end" class="step" hidden>
+      <h2 id="endTitle"></h2>
+      <div id="final"></div>
+      <p id="saveMsg" class="note"></p>
+      <button class="btn" id="again">Play again</button>
+      <button class="btn alt" data-go="board">See leaderboard</button>
+    </div>
+  </section>
+
+  <section id="board" class="view" hidden>
+    <h2>Leaderboard</h2>
+    <p id="boardNote" class="note"></p>
+    <ol id="list"></ol>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
